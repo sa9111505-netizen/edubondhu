@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>EduBondhu AI</title>
+<meta name="claude:search" content="A Bengali education app prototype with student and teacher dashboards. Students browse classes and chapters, use a sample question bank, timed MCQ exams, practice, notes, progress charts and a study planner, in white and emerald green.">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--g:#059669;--gd:#047857;--s:#ecfdf5;--t:#24292f;--m:#66707a;--l:#e6ebe9;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#fff;color:var(--t);font:16px/1.55 'Hind Siliguri','Noto Sans Bengali',sans-serif}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0}
+:focus-visible{outline:3px solid #34d399;outline-offset:2px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:#fff;border-bottom:1px solid var(--l)}
+.wrap{max-width:960px;margin:auto;padding:12px 16px}
+.row{display:flex;align-items:center;gap:10px}.grow{flex:1}
+.logo{font-weight:700;font-size:19px}.logo b{color:var(--g)}
+.ib{width:40px;height:40px;border-radius:50%;border:2px solid var(--g);display:grid;place-items:center;flex:none}
+.seg{display:flex;background:var(--s);border-radius:12px;padding:4px;margin-top:10px}
+.seg button{flex:1;padding:6px;border-radius:9px;font-weight:600}.seg .on{background:var(--g);color:#fff}
+input,select{width:100%;padding:11px 12px;border:1px solid #cfd8d5;border-radius:12px;background:#fff}
+.search{margin-top:8px}
+main{padding-bottom:96px!important}
+h1{font-size:24px;line-height:1.35}h2{font-size:20px}.mu{color:var(--m)}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:16px}
+@media(min-width:700px){.grid{grid-template-columns:repeat(3,1fr)}}
+.card{border:1px solid var(--l);border-radius:16px;padding:14px;box-shadow:0 3px 12px #1018280a;text-align:left;background:#fff}
+button.card:hover{border-color:var(--g)}
+.card strong{display:block;margin-top:10px;line-height:1.4}.card small{display:block;color:var(--m);font-size:13.5px}
+.ring{display:inline-grid;place-items:center;width:62px;height:62px;border-radius:50%;border:2px solid var(--g);flex:none}
+.orb{display:grid;place-items:center;width:50px;height:50px;border-radius:50%;font-size:26px;background:radial-gradient(circle at 32% 26%,#fff 0,var(--c) 75%);box-shadow:inset -4px -6px 10px #0000001f,0 5px 8px #00000022}
+.form{display:grid;gap:12px;margin:16px 0}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+label{font-weight:600;font-size:14px;display:grid;gap:4px}
+.btn{background:var(--g);color:#fff;border-radius:12px;padding:11px 18px;font-weight:600}.btn:disabled{opacity:.55}
+.chip{border:1px solid var(--g);border-radius:20px;padding:5px 12px}.chip.on{background:var(--g);color:#fff}
+.demo{display:inline-block;background:#fff7e6;color:#8a5300;border-radius:8px;padding:1px 9px;font-size:13px;font-weight:600}
+.err{background:#fef2f2;color:#b42318;border-radius:12px;padding:10px 12px}
+.empty{border:1.5px dashed #b7ddcd;border-radius:16px;padding:28px 16px;text-align:center;color:var(--m)}
+.msg{max-width:85%;padding:10px 14px;border-radius:16px;margin:8px 0;background:var(--s);white-space:pre-line;width:fit-content}
+.msg.me{margin-left:auto;background:var(--g);color:#fff}
+.spin{width:28px;height:28px;margin:20px auto;border:3px solid var(--l);border-top-color:var(--g);border-radius:50%;animation:r .8s linear infinite}@keyframes r{to{transform:rotate(1turn)}}
+@media(prefers-reduced-motion:reduce){.spin{animation-duration:3s}}
+nav{position:fixed;bottom:0;left:0;right:0;z-index:5;background:#fff;border-top:1px solid var(--l);display:flex;justify-content:center;padding:6px 0 calc(6px + env(safe-area-inset-bottom,0px))}
+nav button{flex:1;max-width:140px;font-size:13px;color:var(--m)}nav span{display:block;font-size:20px}nav .on{color:var(--gd);font-weight:700}
+.pop{margin-top:8px}
+</style>
+</head>
+<body>
+<div id="root"><p style="padding:24px">লোড হচ্ছে… না খুললে ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।</p></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/htm@3.1.1/dist/htm.umd.js"></script>
+<script>
+const {useState,useEffect,useRef}=React, html=htm.bind(React.createElement);
+
+/* ===== DATA ===== */
+const T=(id,icon,c,title,desc)=>({id,icon,c,title,desc});
+const STUDENT=[
+T('tutor','🤖','#6ee7b7','AI পার্সোনাল টিউটর','প্রশ্ন করে পড়া বুঝে নাও'),
+T('notes','📝','#fcd34d','AI নোট মেকার','অধ্যায়ের গোছানো নোট'),
+T('questions','❓','#c4b5fd','AI প্রশ্ন জেনারেটর','অনুশীলনের জন্য প্রশ্ন'),
+T('math','🧮','#93c5fd','গণিত সমাধানকারী','ধাপে ধাপে অঙ্ক'),
+T('translate','🌐','#67e8f9','ভাষা অনুবাদক','বাংলা ও ইংরেজি অনুবাদ'),
+T('planner','🗓️','#fda4af','স্টাডি প্ল্যানার','পরীক্ষার আগে দৈনিক রুটিন'),
+T('library','📚','#fdba74','ডিজিটাল লাইব্রেরি','বই ও পড়ার উপকরণ'),
+T('quiz','🏆','#fde047','অনলাইন কুইজ ও পরীক্ষা','নিজেকে যাচাই করো'),
+T('progress','📈','#86efac','অগ্রগতি ট্র্যাকার','শেখার উন্নতি দেখো')];
+const TEACHER=[
+T('lesson','📖','#6ee7b7','AI পাঠ পরিকল্পনা','ক্লাসের পরিকল্পনা সাজান'),
+T('paper','📄','#93c5fd','প্রশ্নপত্র জেনারেটর','পরীক্ষার প্রশ্নপত্র'),
+T('mcq','✅','#86efac','MCQ জেনারেটর','বহুনির্বাচনি প্রশ্ন'),
+T('assign','📌','#fda4af','অ্যাসাইনমেন্ট তৈরি','বাড়ির কাজ প্রস্তুত করুন'),
+T('lecture','🎤','#c4b5fd','লেকচার জেনারেটর','পাঠদানের বক্তব্য'),
+T('sheet','✏️','#fcd34d','ওয়ার্কশিট মেকার','অনুশীলনী পাতা'),
+T('evaluate','🔍','#67e8f9','উত্তর মূল্যায়ন সহায়ক','খাতা দেখায় সহায়তা'),
+T('routine','⏰','#fdba74','ক্লাস রুটিন মেকার','সাপ্তাহিক রুটিন'),
+T('result','📊','#f9a8d4','ফলাফল বিশ্লেষক','শিক্ষার্থীদের ফল বিশ্লেষণ')];
+const bn=n=>String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]);
+const CLASSES=[1,2,3,4,5,6,7,8,9,10];
+const subjects=c=>['বাংলা','English','গণিত',...(c<3?[]:['বিজ্ঞান','বাংলাদেশ ও বিশ্বপরিচয়']),...(c>5?['তথ্য ও যোগাযোগ প্রযুক্তি']:[])];
+
+/* ===== SERVICES: replace these with real API calls later ===== */
+const later=v=>new Promise(r=>setTimeout(()=>r(v),900));
+const api={
+ tutor:({cls,sub,q})=>later(`ডেমো উত্তর (শ্রেণি ${bn(cls)}, ${sub})\nআপনার প্রশ্ন: “${q}”\n\n১. মূল ধারণাটি চিহ্নিত করো।\n২. একটি সহজ উদাহরণ ভাবো।\n৩. নিজের ভাষায় লিখে দেখো।\n\nআসল AI যুক্ত হলে এখানে বিষয়ভিত্তিক উত্তর আসবে।`),
+ notes:({ch})=>later([['মূল ধারণা',`“${ch}” অধ্যায়ের প্রধান বিষয়গুলো এখানে থাকবে।`],['গুরুত্বপূর্ণ শব্দ','সংজ্ঞা ও সহজ ব্যাখ্যা।'],['মনে রাখো','পরীক্ষার আগে ঝালিয়ে নেওয়ার ছোট তালিকা।']]),
+ questions:({ch,type})=>later(type==='MCQ'?[`“${ch}” থেকে কোনটি সঠিক?\nক) বিকল্প ১   খ) বিকল্প ২   গ) বিকল্প ৩   ঘ) বিকল্প ৪`,`“${ch}” এর মূল বিষয় কোনটি?\nক) বিকল্প ১   খ) বিকল্প ২   গ) বিকল্প ৩   ঘ) বিকল্প ৪`]:type==='সংক্ষিপ্ত'?[`“${ch}” বলতে কী বোঝ?`,`“${ch}” থেকে দুটি উদাহরণ দাও।`,`এ অধ্যায় কেন গুরুত্বপূর্ণ?`]:[`উদ্দীপক: “${ch}” সম্পর্কিত একটি বাস্তব ঘটনা।\nক) জ্ঞানমূলক (১)\nখ) অনুধাবনমূলক (২)\nগ) প্রয়োগ (৩)\nঘ) উচ্চতর দক্ষতা (৪)`])
+};
+
+/* ===== COMPONENTS ===== */
+const Icon=({t})=>html`<span class="ring" aria-hidden="true"><span class="orb" style=${{'--c':t.c}}>${t.icon}</span></span>`;
+const Grid=({items,open,cta})=>items.length?html`<div class="grid">${items.map(t=>html`<button key=${t.id} class="card" onClick=${()=>open(t.id)}><${Icon} t=${t}/><strong>${t.title}</strong><small>${t.desc}</small></button>`)}</div>`:html`<div class="empty pop">কিছু পাওয়া যায়নি। অন্য শব্দ দিয়ে খুঁজুন।</div>`;
+const Select=({label,value,set,opts})=>html`<label>${label}<select value=${value} onChange=${e=>set(e.target.value)}>${opts.map(o=>html`<option key=${o} value=${o}>${typeof o==='number'?bn(o):o}</option>`)}</select></label>`;
+function ClassSubject({f}){return html`<div class="two"><${Select} label="শ্রেণি" value=${f.cls} set=${f.setCls} opts=${CLASSES}/><${Select} label="বিষয়" value=${f.sub} set=${f.setSub} opts=${subjects(f.cls)}/></div>`}
+function useCS(){const [cls,sc]=useState(6),[sub,setSub]=useState('বিজ্ঞান');return{cls,sub,setSub,setCls:v=>{sc(+v);if(!subjects(+v).includes(sub))setSub('বাংলা')}}}
+function useTask(){const [s,set]=useState({busy:false,data:null,err:''});return{...s,fail:err=>set({busy:false,data:null,err}),run:async fn=>{set({busy:true,data:null,err:''});try{set({busy:false,data:await fn(),err:''})}catch(e){set({busy:false,data:null,err:'তৈরি করা যায়নি। আবার চেষ্টা করুন।'})}}}}
+const State=({task,empty,children})=>task.err?html`<div class="err" role="alert">${task.err}</div>`:task.busy?html`<div class="spin" role="status" aria-label="লোড হচ্ছে"></div>`:task.data?children:html`<div class="empty">${empty}</div>`;
+const Demo=()=>html`<span class="demo">ডেমো: আসল AI যুক্ত নয়</span>`;
+
+/* ===== MODULES ===== */
+function Tutor(){
+ const f=useCS(),[q,setQ]=useState(''),[chat,setChat]=useState([]),[busy,setBusy]=useState(false),[err,setErr]=useState(''),end=useRef();
+ useEffect(()=>{chat.length&&end.current.scrollIntoView({block:'nearest'})},[chat,busy]);
+ const send=async()=>{const text=q.trim();if(busy)return;if(!text)return setErr('আগে প্রশ্নটি লেখো।');setErr('');setQ('');setChat(c=>[...c,{me:1,text}]);setBusy(true);const a=await api.tutor({cls:f.cls,sub:f.sub,q:text});setChat(c=>[...c,{text:a}]);setBusy(false)};
+ return html`<div><${Demo}/><div class="form"><${ClassSubject} f=${f}/></div>
+ ${!chat.length&&html`<div class="empty">যেমন লেখো: “সালোকসংশ্লেষণ কী?”</div>`}
+ <div aria-live="polite">${chat.map((m,i)=>html`<div key=${i} class=${'msg '+(m.me?'me':'')}>${m.text}</div>`)}</div>${busy&&html`<div class="spin"></div>`}
+ ${err&&html`<div class="err" role="alert">${err}</div>`}
+ <div ref=${end} class="row pop"><input aria-label="প্রশ্ন" placeholder="তোমার প্রশ্ন লেখো" value=${q} onInput=${e=>setQ(e.target.value)} onKeyDown=${e=>e.key==='Enter'&&send()}/><button class="btn" disabled=${busy} onClick=${send}>পাঠাও</button></div></div>`}
+function Notes(){
+ const f=useCS(),[ch,setCh]=useState(''),t=useTask();
+ return html`<div><${Demo}/><div class="form"><${ClassSubject} f=${f}/><label>অধ্যায়<input value=${ch} onInput=${e=>setCh(e.target.value)} placeholder="অধ্যায়ের নাম লিখুন"/></label><button class="btn" disabled=${t.busy} onClick=${()=>ch.trim()?t.run(()=>api.notes({ch:ch.trim()})):t.fail('অধ্যায়ের নাম লিখুন।')}>নোট তৈরি করুন</button></div>
+ <${State} task=${t} empty="তৈরি করা নোট এখানে দেখা যাবে।">${t.data&&html`<div class="card">${t.data.map(([h,p])=>html`<div key=${h}><strong>${h}</strong><p>${p}</p></div>`)}</div>`}<//></div>`}
+function Questions(){
+ const f=useCS(),[ch,setCh]=useState('অধ্যায় ১'),[type,setType]=useState('MCQ'),t=useTask();
+ return html`<div><${Demo}/><div class="form"><${ClassSubject} f=${f}/><${Select} label="অধ্যায়" value=${ch} set=${setCh} opts=${[1,2,3,4,5].map(n=>'অধ্যায় '+bn(n))}/>
+ <div class="row">${['MCQ','সংক্ষিপ্ত','সৃজনশীল'].map(x=>html`<button key=${x} class=${'chip '+(x===type?'on':'')} aria-pressed=${x===type} onClick=${()=>setType(x)}>${x}</button>`)}</div>
+ <button class="btn" disabled=${t.busy} onClick=${()=>t.run(()=>api.questions({ch,type}))}>প্রশ্ন তৈরি করুন</button></div>
+ <${State} task=${t} empty="শ্রেণি, বিষয় ও ধরন বেছে প্রশ্ন তৈরি করুন।">${t.data&&t.data.map((x,i)=>html`<div key=${i} class="card pop" style=${{whiteSpace:'pre-line'}}>${bn(i+1)}. ${x}</div>`)}<//></div>`}
+function Planner(){
+ const [cls,setCls]=useState(8),[date,setDate]=useState(''),[pick,setPick]=useState([]),[done,setDone]=useState({}),t=useTask();
+ const make=()=>{const days=Math.ceil((new Date(date+'T00:00')-new Date().setHours(0,0,0,0))/864e5);
+  if(!date||days<1)return t.fail('আজকের পরের একটি পরীক্ষার তারিখ দিন।');if(!pick.length)return t.fail('অন্তত একটি বিষয় বেছে নিন।');
+  setDone({});t.run(()=>later({days,plan:Array.from({length:Math.min(days,7)},(_,i)=>[pick[i%pick.length],pick.length>1?pick[(i+1)%pick.length]:'রিভিশন'])}))};
+ return html`<div><span class="demo">নমুনা রুটিন</span><div class="form"><div class="two"><${Select} label="শ্রেণি" value=${cls} set=${v=>{setCls(+v);setPick([])}} opts=${CLASSES}/><label>পরীক্ষার তারিখ<input type="date" value=${date} onChange=${e=>setDate(e.target.value)}/></label></div>
+ <div class="row" style=${{flexWrap:'wrap'}}>${subjects(cls).map(s=>html`<button key=${s} class=${'chip '+(pick.includes(s)?'on':'')} aria-pressed=${pick.includes(s)} onClick=${()=>setPick(p=>p.includes(s)?p.filter(x=>x!==s):[...p,s])}>${s}</button>`)}</div>
+ <button class="btn" disabled=${t.busy} onClick=${make}>রুটিন তৈরি করুন</button></div>
+ <${State} task=${t} empty="তারিখ ও বিষয় দিলে দৈনিক রুটিন দেখা যাবে।">${t.data&&html`<div><h2>পরীক্ষার বাকি ${bn(t.data.days)} দিন</h2>${t.data.plan.map((d,i)=>html`<div key=${i} class="card pop"><b>দিন ${bn(i+1)}</b>${d.map((s,j)=>{const k=i+'-'+j;return html`<label key=${k} class="row"><input type="checkbox" style=${{width:'auto'}} checked=${!!done[k]} onChange=${()=>setDone({...done,[k]:!done[k]})}/>${j?'সন্ধ্যা ৭টা':'বিকাল ৪টা'}: ${s} (৪৫ মিনিট)</label>`})}</div>`)}</div>`}<//></div>`}
+const MODULES={tutor:Tutor,notes:Notes,questions:Questions,planner:Planner};
+
+/* ===== ERROR BOUNDARY ===== */
+class Guard extends React.Component{
+ constructor(p){super(p);this.state={bad:false}}
+ static getDerivedStateFromError(){return{bad:true}}
+ render(){return this.state.bad?html`<div class="err" role="alert"><p>এই অংশটি খোলা যায়নি।</p><button class="chip" onClick=${()=>this.setState({bad:false})}>আবার চেষ্টা করুন</button></div>`:this.props.children}
+}
+function start(){window.ebStarted=true;ReactDOM.createRoot(document.getElementById('root')).render(html`<${Guard}><${App}/><//>`)}
+
+/* ===== APP ===== */
+function App(){
+ const [role,setRole]=useState(null),[tab,setTab]=useState('home'),[page,setPage]=useState(null),[query,setQuery]=useState(''),[bell,setBell]=useState(false);
+ useEffect(()=>{window.scrollTo(0,0)},[page,tab,role]);
+ const go=(t)=>{setTab(t);setPage(null);setBell(false);setQuery('')};
+ const enter=r=>{setRole(r);go('home')};
+ if(!role)return html`<main class="wrap" style=${{maxWidth:440,paddingTop:'10vh',textAlign:'center'}}><${Icon} t=${{icon:'🎓',c:'#6ee7b7'}}/><h1>EduBondhu <span style=${{color:'var(--g)'}}>AI</span></h1><p class="mu">শিক্ষা হোক সবার জন্য, বিনামূল্যে।</p>
+  <div class="form">${[['student','🧑‍🎓','#93c5fd','আমি একজন শিক্ষার্থী','শ্রেণি ১ থেকে ১০'],['teacher','🧑‍🏫','#fcd34d','আমি একজন শিক্ষক','পাঠদানের সহায়ক টুল']].map(([r,icon,c,a,b])=>html`<button key=${r} class="card row" onClick=${()=>enter(r)}><${Icon} t=${{icon,c}}/><span><b>${a}</b><small>${b}</small></span></button>`)}</div></main>`;
+ const tools=role==='student'?STUDENT:TEACHER, tool=page&&tools.find(t=>t.id===page), Mod=page&&MODULES[page];
+ const open=id=>{setBell(false);setQuery('');if(id==='library')return go('library');setPage(id)};
+ const found=tools.filter(t=>(t.title+t.desc).toLowerCase().includes(query.trim().toLowerCase()));
+ let body;
+ if(query.trim())body=html`<div><h2>খোঁজার ফলাফল</h2><${Grid} items=${found} open=${open}/></div>`;
+ else if(tool)body=html`<div><button class="chip" onClick=${()=>setPage(null)}>ফিরে যান</button><div class="row" style=${{margin:'14px 0'}}><${Icon} t=${tool}/><div><h2>${tool.title}</h2><p class="mu">${tool.desc}</p></div></div>${Mod?html`<${Guard} key=${page}><${Mod}/><//>`:html`<div class="empty"><b>এই টুলটি এখনো তৈরি হয়নি</b><p>পরবর্তী ধাপে যুক্ত করা হবে।</p></div>`}</div>`;
+ else if(tab==='home')body=html`<div><h1>${role==='student'?'আজ কী শিখবে?':'আজ কী প্রস্তুত করবেন?'}</h1><p class="mu">${role==='student'?'শিক্ষার্থী জোন':'শিক্ষক জোন'}</p><${Grid} items=${tools} open=${open}/></div>`;
+ else if(tab==='learn')body=html`<div><h1>${role==='student'?'শেখা শুরু করো':'পাঠ প্রস্তুতি'}</h1><p class="mu">${role==='student'?'ব্যবহার করে দেখার মতো ডেমো':'পাঠদানের টুল'}</p><${Grid} items=${role==='student'?tools.filter(t=>MODULES[t.id]):tools.slice(0,6)} open=${open}/></div>`;
+ else if(tab==='library')body=html`<div><h1>ডিজিটাল লাইব্রেরি</h1><div class="empty pop">📚<p>লাইব্রেরিতে এখনো কোনো বই যোগ হয়নি।<br/>ডাটাবেস যুক্ত হলে বই এখানে দেখা যাবে।</p><button class="btn pop" onClick=${()=>go('home')}>হোমে যান</button></div></div>`;
+ else body=html`<div><h1>প্রোফাইল</h1><div class="card pop"><b>অতিথি ${role==='student'?'শিক্ষার্থী':'শিক্ষক'}</b><p class="mu">প্রোটোটাইপে লগইন নেই। তথ্য শুধু এই ডিভাইসের ব্রাউজারে সংরক্ষিত হয়।</p></div><button class="btn pop" onClick=${()=>setRole(null)}>স্বাগত পাতায় যান</button></div>`;
+ return html`<div><header><div class="wrap"><div class="row"><button class="logo grow" style=${{textAlign:'left'}} onClick=${()=>go('home')}>🎓 EduBondhu <b>AI</b></button>
+  <button class="ib" aria-label="নোটিফিকেশন" aria-expanded=${bell} onClick=${()=>setBell(!bell)}>🔔</button><button class="ib" aria-label="প্রোফাইল" onClick=${()=>go('profile')}>👤</button></div>
+  ${bell&&html`<div class="card pop"><span class="demo">ডেমো</span><p>EduBondhu AI-তে স্বাগতম! এটি প্রথম ধাপের প্রোটোটাইপ।</p></div>`}
+  <div class="seg">${[['student','শিক্ষার্থী'],['teacher','শিক্ষক']].map(([r,l])=>html`<button key=${r} class=${r===role?'on':''} aria-pressed=${r===role} onClick=${()=>enter(r)}>${l}</button>`)}</div>
+  <input class="search" type="search" aria-label="টুল খুঁজুন" placeholder="🔍 টুল খুঁজুন" value=${query} onInput=${e=>setQuery(e.target.value)}/></div></header>
+  <main class="wrap">${body}</main>
+  <nav>${[['home','🏠','Home'],['learn','💡','Learn'],['library','📚','Library'],['profile','👤','Profile']].map(([id,i,l])=>html`<button key=${id} class=${tab===id?'on':''} aria-current=${tab===id?'page':undefined} onClick=${()=>go(id)}><span aria-hidden="true">${i}</span>${l}</button>`)}</nav></div>`}
+</script>
+<script src="phase2.js"></script>
+<script src="content.js"></script>
+<script src="class6.js"></script>
+<script src="teacher.js"></script>
+<script>window.ebStarted||start()</script>
+</body>
+</html>
